@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Legends Racing — Connected Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#F97316',
+            'on-accent': '#111317',
+            'success': '#22C55E',
+            'on-success': '#052E16',
+            'warning': '#F59E0B',
+            'on-warning': '#451A03',
+            'error': '#EF4444',
+            'on-error': '#3C0909',
+            'dark-primary': '#FFB690',
+            'dark-on-primary': '#552100',
+            'dark-primary-container': '#F97316',
+            'dark-on-primary-container': '#111317',
+            'dark-secondary': '#C6C6CC',
+            'dark-on-secondary': '#1A1C20',
+            'dark-secondary-container': '#282A2E',
+            'dark-on-secondary-container': '#E2E2E8',
+            'dark-tertiary': '#93CCFF',
+            'dark-on-tertiary': '#003351',
+            'dark-background': '#0C0E12',
+            'dark-on-background': '#F0F0F6',
+            'dark-surface': '#111317',
+            'dark-surface-dim': '#0C0E12',
+            'dark-surface-bright': '#282A2E',
+            'dark-surface-container-lowest': '#0C0E12',
+            'dark-surface-container-low': '#16181D',
+            'dark-surface-container': '#1A1C20',
+            'dark-surface-container-high': '#22252B',
+            'dark-surface-container-highest': '#2F3035',
+            'dark-on-surface': '#F0F0F6',
+            'dark-on-surface-variant': '#9CA3AF',
+            'dark-outline': '#45474B',
+            'dark-outline-variant': '#282A2E',
+            'dark-inverse-surface': '#E2E2E8',
+            'dark-inverse-on-surface': '#1A1C20',
+          },
+          borderRadius: {
+            'none': '0px',
+            'sm': '2px',
+            'DEFAULT': '0px',
+            'md': '4px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Bricolage Grotesque"', 'sans-serif'],
+            'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+            'title': ['"Hanken Grotesk"', 'sans-serif'],
+            'body': ['"Hanken Grotesk"', 'sans-serif'],
+            'label': ['"DM Mono"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '800' }],
+            'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'panel-enter': '200ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+            'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased selection:bg-accent selection:text-on-accent">
+
+  <div class="min-h-screen flex flex-col max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-lg gap-gutter-lg">
+
+    <!-- Shared App Shell Header -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md py-gutter-sm border-b border-dark-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="bg-accent text-on-accent px-gutter-md py-gutter-xs font-label uppercase">
+          <span class="font-label text-label-sm font-medium tabular-nums">GL 14</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-dark-on-surface uppercase">APEX // DRIVER</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant uppercase tabular-nums">LVL 24 • SYNDICATE</span>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-gutter-xs">
+        <button type="button" data-route="home" class="nav-link px-gutter-lg py-gutter-sm rounded-full font-label text-label-md uppercase transition-colors duration-state-change">Home</button>
+        <button type="button" data-route="garage" class="nav-link px-gutter-lg py-gutter-sm rounded-full font-label text-label-md uppercase transition-colors duration-state-change">Garage</button>
+        <button type="button" data-route="upgrade" class="nav-link px-gutter-lg py-gutter-sm rounded-full font-label text-label-md uppercase transition-colors duration-state-change">Upgrade Hub</button>
+        <button type="button" data-route="track" class="nav-link px-gutter-lg py-gutter-sm rounded-full font-label text-label-md uppercase transition-colors duration-state-change">Track</button>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-xs flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">monetization_on</span>
+          <span id="credits-display" class="font-label text-label-md text-dark-on-surface tabular-nums">248,500</span>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-xs flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-dark-tertiary" aria-hidden="true">token</span>
+          <span id="tokens-display" class="font-label text-label-md text-dark-on-surface tabular-nums">1,420</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOME HUB -->
+    <main id="view-home" class="route-view flex flex-col gap-gutter-lg flex-1">
+      <section class="relative bg-dark-surface-container-lowest border border-dark-outline-variant min-h-[420px] lg:min-h-[480px] flex flex-col justify-between overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZHH6p9HcMuoFWmvZtKEDFpgE6c2ICE7F245kBTOPmYDsmR2o193HZIyTWbLw9HOJS7WdwTTDPZN0FLfDpUwyWWGWOnP04da4LNoM7ImMfzQuzpTcwUsfYsU7JNVhOSr16PfNq6BDm9VULAfwOXk8cvgA242mMX2ojlfj_gjXh1ccGELphRBixusciLRQyn_5QKcl-qmXqfeOo8RLkkJuTRWWdpKOwshYgugbhByEyxWOLiJdNigCgRTA" alt="Black supercar speeding through a rain-slicked neon night city street" class="w-full h-full object-cover object-center absolute inset-0">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-background/90 via-dark-background/55 to-dark-background/30 lg:bg-gradient-to-r lg:from-dark-background/95 lg:via-dark-background/60 lg:to-transparent pointer-events-none"></div>
+
+        <div class="absolute top-gutter-md left-gutter-md w-4 h-4 border-t-2 border-l-2 border-accent pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute top-gutter-md right-gutter-md w-4 h-4 border-t-2 border-r-2 border-accent pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute bottom-gutter-md left-gutter-md w-4 h-4 border-b-2 border-l-2 border-accent pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute bottom-gutter-md right-gutter-md w-4 h-4 border-b-2 border-r-2 border-accent pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-gutter-sm p-gutter-xl">
+          <div class="bg-dark-background/90 border border-dark-outline-variant px-gutter-md py-gutter-xs flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 bg-accent inline-block" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-dark-on-surface uppercase">SEASON 04 // NEON STREET</span>
+          </div>
+          <div class="bg-dark-background/90 border border-dark-outline-variant px-gutter-md py-gutter-xs flex items-center gap-gutter-sm">
+            <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">ACTIVE CAR</span>
+            <span id="home-active-car" class="font-label text-label-sm text-accent uppercase tabular-nums">VALKYRIE GT3 • 3,640</span>
+          </div>
+        </div>
+
+        <div class="relative z-10 p-gutter-xl flex flex-col gap-gutter-md max-w-2xl">
+          <span class="font-label text-label-md text-accent uppercase tracking-widest">WORLD SERIES // FEATURED</span>
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface uppercase tracking-tight">APEX LEGENDS: UNITE</h1>
+          <p class="font-body text-body-md text-dark-on-surface text-pretty max-w-prose">
+            Push street-legal track specials to the limit across wet night circuits, climb the World Series ladder, and tune every component in your garage.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <button type="button" data-route="track" class="inline-flex items-center justify-center gap-gutter-sm bg-accent text-on-accent px-gutter-xl py-gutter-md rounded-full font-label uppercase tracking-wider transition-colors duration-state-change hover:bg-dark-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span class="font-label text-label-lg font-medium">Play Now</span>
+            </button>
+            <button type="button" data-route="garage" class="inline-flex items-center justify-center gap-gutter-sm bg-dark-surface-container text-dark-on-surface border border-dark-outline px-gutter-xl py-gutter-md rounded-full font-label uppercase tracking-wider transition-colors duration-state-change hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">garage</span>
+              <span class="font-label text-label-lg">Open Garage</span>
+            </button>
+            <button type="button" data-route="upgrade" class="inline-flex items-center justify-center gap-gutter-sm bg-dark-surface-container text-dark-on-surface border border-dark-outline px-gutter-xl py-gutter-md rounded-full font-label uppercase tracking-wider transition-colors duration-state-change hover:border-accent">
+              <span class="material-symbols-outlined text-title-md text-dark-tertiary" aria-hidden="true">build</span>
+              <span class="font-label text-label-lg">Upgrade Hub</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Game Modes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <button type="button" data-route="track" data-mode="Clubsport Finals" class="text-left bg-dark-surface border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-dark-surface-container-high hover:border-accent">
+          <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm w-full">
+            <span class="font-label text-label-sm text-accent uppercase">MY CAREER</span>
+            <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">trophy</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-dark-on-surface uppercase">Clubsport Finals</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Chapter 04 • 18/26 Flags Earned</p>
+          </div>
+          <div class="w-full h-1.5 bg-dark-surface-container-highest"><div class="h-full bg-accent" style="width:68%"></div></div>
+        </button>
+
+        <button type="button" data-route="track" data-mode="Suzuka Sprint" class="text-left bg-dark-surface border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-dark-surface-container-high hover:border-accent">
+          <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm w-full">
+            <span class="font-label text-label-sm text-success uppercase">DAILY EVENTS</span>
+            <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">timer</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-dark-on-surface uppercase">Suzuka Sprint</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Top 5% Reward • 14h 22m left</p>
+          </div>
+          <span class="font-label text-label-sm text-success uppercase tabular-nums">TARGET: 01:42.50</span>
+        </button>
+
+        <button type="button" data-route="track" data-mode="World Series" class="text-left bg-dark-surface border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-dark-surface-container-high hover:border-accent">
+          <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm w-full">
+            <span class="font-label text-label-sm text-dark-tertiary uppercase">MULTIPLAYER</span>
+            <span class="material-symbols-outlined text-title-md text-dark-tertiary" aria-hidden="true">public</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-dark-on-surface uppercase">World Series</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Gold League • Global Rank #412</p>
+          </div>
+          <span class="font-label text-label-sm text-dark-tertiary uppercase tabular-nums">RATING: 1,640 PTS</span>
+        </button>
+
+        <button type="button" data-route="garage" data-car="0" class="text-left bg-dark-surface border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:bg-dark-surface-container-high hover:border-accent">
+          <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm w-full">
+            <span class="font-label text-label-sm text-warning uppercase">SYNDICATE</span>
+            <span class="material-symbols-outlined text-title-md text-warning" aria-hidden="true">bolt</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-dark-on-surface uppercase">Valkyrie GT3</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Special Event • Stage 3 of 8</p>
+          </div>
+          <span class="font-label text-label-sm text-warning uppercase tabular-nums">38 / 50 BLUEPRINTS</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- VIEW 2: GARAGE HUB -->
+    <main id="view-garage" class="route-view flex flex-col gap-gutter-lg flex-1" hidden>
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <div class="lg:col-span-7 relative bg-dark-surface-container-lowest border border-dark-outline-variant min-h-[340px] lg:min-h-[440px] flex flex-col justify-between overflow-hidden">
+          <img id="garage-car-img" src="" alt="Garage showcase vehicle" class="w-full h-full object-cover absolute inset-0">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-background/85 via-transparent to-dark-background/40 pointer-events-none"></div>
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-gutter-sm p-gutter-lg">
+            <div class="bg-dark-background/90 border border-dark-outline-variant px-gutter-md py-gutter-xs flex items-center gap-gutter-sm">
+              <span id="car-class-badge" class="font-label text-label-sm text-accent uppercase">CLASS S</span>
+              <span id="car-stars" class="font-label text-label-sm text-dark-on-surface uppercase tabular-nums">★★★★☆</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-car="0" class="car-pick-btn px-gutter-md py-gutter-xs font-label text-label-sm uppercase border">Valkyrie GT3</button>
+              <button type="button" data-car="1" class="car-pick-btn px-gutter-md py-gutter-xs font-label text-label-sm uppercase border">Kuroda RS-4</button>
+            </div>
+          </div>
+          <div class="relative z-10 flex flex-wrap items-end justify-between gap-gutter-md p-gutter-lg">
+            <div class="bg-dark-background/90 border border-dark-outline-variant px-gutter-lg py-gutter-sm">
+              <span class="font-label text-label-sm text-dark-on-surface-variant uppercase block">ACTIVE GARAGE BAY</span>
+              <h1 id="garage-car-name" class="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface uppercase tracking-tight">VALKYRIE GT3</h1>
+            </div>
+            <div class="bg-dark-background/90 border border-accent px-gutter-lg py-gutter-sm text-right">
+              <span class="font-label text-label-sm text-accent uppercase block">CAR RANK</span>
+              <span id="garage-car-rank" class="font-headline text-headline-md text-dark-on-surface tabular-nums">3,640 / 4,120</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-dark-surface border border-dark-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm">
+              <span class="font-label text-label-md text-dark-on-surface uppercase">TELEMETRY & TUNING</span>
+              <span id="garage-status" class="font-label text-label-sm text-success uppercase">READY</span>
+            </div>
+            <div id="garage-stats" class="flex flex-col gap-gutter-md"></div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+            <button type="button" data-route="track" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-accent text-on-accent px-gutter-lg py-gutter-md rounded-full font-label uppercase tracking-wider hover:bg-dark-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span class="font-label text-label-lg font-medium">Play With Active Car</span>
+            </button>
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <button type="button" id="btn-upgrade-car" class="bg-dark-surface-container text-dark-on-surface border border-dark-outline px-gutter-sm py-gutter-sm rounded-full font-label text-label-sm uppercase hover:border-accent">Tune -25k</button>
+              <button type="button" data-route="upgrade" class="bg-dark-surface-container text-accent border border-dark-outline px-gutter-sm py-gutter-sm rounded-full font-label text-label-sm uppercase hover:border-accent">Upgrade Hub</button>
+              <button type="button" id="btn-toggle-quests" class="bg-dark-surface-container text-dark-tertiary border border-dark-outline px-gutter-sm py-gutter-sm rounded-full font-label text-label-sm uppercase hover:border-accent">Quests</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="garage-quests-panel" class="bg-dark-surface border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md" hidden>
+        <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-dark-on-surface uppercase">Syndicate Quests</h2>
+          <span class="font-label text-label-sm text-accent uppercase">CLAIM REWARDS</span>
+        </div>
+        <div id="quests-list" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 3: VEHICLE UPGRADE HUB -->
+    <main id="view-upgrade" class="route-view flex flex-col gap-gutter-lg flex-1" hidden>
+      <section class="flex flex-wrap items-center justify-between gap-gutter-md bg-dark-surface border border-dark-outline-variant px-gutter-xl py-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" data-route="garage" class="inline-flex items-center gap-gutter-xs bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-xs text-dark-on-surface hover:border-accent">
+            <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">arrow_back</span>
+            <span class="font-label text-label-sm uppercase">Garage</span>
+          </button>
+          <div>
+            <span class="font-label text-label-sm text-accent uppercase block">ENGINEERING BAY // TUNING</span>
+            <h1 class="font-headline text-headline-lg text-dark-on-surface uppercase tracking-tight">Vehicle Upgrade Hub</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <div class="bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant uppercase mr-1">CATALOG</span>
+            <span class="font-label text-label-md text-accent uppercase tabular-nums">500 VEHICLES</span>
+          </div>
+          <button type="button" data-route="track" class="inline-flex items-center gap-gutter-xs bg-accent text-on-accent px-gutter-lg py-gutter-sm font-label uppercase hover:bg-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span class="font-label text-label-md font-medium">Race Now</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <aside class="lg:col-span-5 bg-dark-surface border border-dark-outline-variant flex flex-col">
+          <div class="relative bg-dark-surface-container-lowest min-h-[260px] flex flex-col justify-between overflow-hidden border-b border-dark-outline-variant">
+            <img id="hub-car-img" src="" alt="Engineering bay vehicle" class="w-full h-full object-cover absolute inset-0">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-background/90 via-transparent to-dark-background/45 pointer-events-none"></div>
+            <div class="relative z-10 flex items-center justify-between p-gutter-lg">
+              <div class="bg-dark-background/90 border border-dark-outline-variant px-gutter-md py-gutter-xs flex items-center gap-gutter-sm">
+                <span id="hub-car-class" class="font-label text-label-sm text-accent uppercase">CLASS S</span>
+                <span id="hub-car-stars" class="font-label text-label-sm text-dark-on-surface uppercase tabular-nums">★★★★★</span>
+              </div>
+              <div class="bg-dark-background/90 border border-accent px-gutter-md py-gutter-xs">
+                <span id="hub-car-rank" class="font-label text-label-sm text-accent uppercase tabular-nums">PI 3,640 / 4,120</span>
+              </div>
+            </div>
+            <div class="relative z-10 p-gutter-lg">
+              <span id="hub-car-brand" class="font-label text-label-sm text-dark-on-surface-variant uppercase block">ASTON MARTIN</span>
+              <h2 id="hub-car-name" class="font-headline text-headline-md text-dark-on-surface uppercase">VALKYRIE GT3</h2>
+            </div>
+          </div>
+
+          <div class="p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm">
+              <span class="font-label text-label-md text-dark-on-surface-variant uppercase">Telemetry Specs</span>
+              <span id="hub-delta-status" class="font-label text-label-sm text-success uppercase">STOCK CALIBRATED</span>
+            </div>
+            <div id="hub-telemetry-bars" class="flex flex-col gap-gutter-md"></div>
+          </div>
+        </aside>
+
+        <div class="lg:col-span-7 bg-dark-surface border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist">
+              <button type="button" role="tab" data-hub-tab="cars" class="hub-tab-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm font-label uppercase border">Cars</button>
+              <button type="button" role="tab" data-hub-tab="interior" class="hub-tab-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm font-label uppercase border">Interior</button>
+              <button type="button" role="tab" data-hub-tab="exterior" class="hub-tab-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm font-label uppercase border">Exterior</button>
+            </div>
+            <span id="hub-tab-subtitle" class="font-label text-label-sm text-accent uppercase tabular-nums">500 CARS IN CATALOG</span>
+          </div>
+
+          <div id="hub-view-cars" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-xs" id="hub-brand-bar"></div>
+            <div class="relative w-full">
+              <span class="material-symbols-outlined text-title-md text-dark-on-surface-variant absolute left-gutter-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="hub-car-search" type="search" placeholder="Search 500 cars (Lamborghini, Aston Martin, Mitsubishi, Ferrari...)" class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant pl-10 pr-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface focus:border-accent focus:outline-none">
+            </div>
+            <div id="hub-cars-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"></div>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+              <span id="hub-cars-count" class="font-label text-label-sm text-dark-on-surface-variant uppercase tabular-nums"></span>
+              <button type="button" id="hub-load-more" class="bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm uppercase hover:border-accent">Load More Vehicles</button>
+            </div>
+          </div>
+
+          <div id="hub-view-interior" hidden class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <button type="button" data-stat="handling" data-part="Carbon Bucket Seats" data-cost="9500" data-pi="12" class="hub-upg-card bg-dark-surface-container border border-dark-outline-variant p-gutter-lg text-left flex flex-col justify-between gap-gutter-sm hover:border-accent">
+              <div class="flex items-center justify-between"><span class="font-title text-title-md">Carbon Bucket Seats</span><span class="font-label text-label-sm text-success">+12 PI</span></div>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">Stage 8 / 12 • -18 kg Weight • FIA Harness</span>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant"><span class="font-label text-label-md text-accent tabular-nums">9,500 CR</span><span class="font-label text-label-sm uppercase">INSTALL</span></div>
+            </button>
+            <button type="button" data-stat="handling" data-part="Alcantara Racing Wheel" data-cost="11000" data-pi="14" class="hub-upg-card bg-dark-surface-container border border-dark-outline-variant p-gutter-lg text-left flex flex-col justify-between gap-gutter-sm hover:border-accent">
+              <div class="flex items-center justify-between"><span class="font-title text-title-md">Alcantara Racing Wheel</span><span class="font-label text-label-sm text-success">+14 PI</span></div>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">Stage 9 / 12 • Quick-Release • Shift LEDs</span>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant"><span class="font-label text-label-md text-accent tabular-nums">11,000 CR</span><span class="font-label text-label-sm uppercase">INSTALL</span></div>
+            </button>
+            <button type="button" data-stat="accel" data-part="Sequential Shifter" data-cost="14500" data-pi="16" class="hub-upg-card bg-dark-surface-container border border-dark-outline-variant p-gutter-lg text-left flex flex-col justify-between gap-gutter-sm hover:border-accent">
+              <div class="flex items-center justify-between"><span class="font-title text-title-md">Sequential Shifter</span><span class="font-label text-label-sm text-success">+16 PI</span></div>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">Stage 8 / 12 • 40ms Gear Cut • Carbon Paddles</span>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant"><span class="font-label text-label-md text-accent tabular-nums">14,500 CR</span><span class="font-label text-label-sm uppercase">INSTALL</span></div>
+            </button>
+            <button type="button" data-stat="nitro" data-part="Telemetry Roll Cage" data-cost="13000" data-pi="14" class="hub-upg-card bg-dark-surface-container border border-dark-outline-variant p-gutter-lg text-left flex flex-col justify-between gap-gutter-sm hover:border-accent">
+              <div class="flex items-center justify-between"><span class="font-title text-title-md">Telemetry Roll Cage</span><span class="font-label text-label-sm text-success">+14 PI</span></div>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">Stage 7 / 12 • Chromoly • Dual-Purge HUD</span>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant"><span class="font-label text-label-md text-accent tabular-nums">13,000 CR</span><span class="font-label text-label-sm uppercase">INSTALL</span></div>
+            </button>
+          </div>
+
+          <div id="hub-view-exterior" hidden class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <button type="button" data-stat="topSpeed" data-part="GT3 Active Aero Wing" data-cost="16000" data-pi="18" class="hub-upg-card bg-dark-surface-container border border-dark-outline-variant p-gutter-lg text-left flex flex-col justify-between gap-gutter-sm hover:border-accent">
+              <div class="flex items-center justify-between"><span class="font-title text-title-md">GT3 Active Aero Wing</span><span class="font-label text-label-sm text-success">+18 PI</span></div>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">DRS Flap • Low-Drag Straight Mode</span>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant"><span class="font-label text-label-md text-accent tabular-nums">16,000 CR</span><span class="font-label text-label-sm uppercase">INSTALL</span></div>
+            </button>
+            <button type="button" data-stat="handling" data-part="Forged Mag Wheels + Slicks" data-cost="18500" data-pi="20" class="hub-upg-card bg-dark-surface-container border border-dark-outline-variant p-gutter-lg text-left flex flex-col justify-between gap-gutter-sm hover:border-accent">
+              <div class="flex items-center justify-between"><span class="font-title text-title-md">Forged Mag Wheels + Slicks</span><span class="font-label text-label-sm text-success">+20 PI</span></div>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">Wet/Dry Compound • Center-Lock Hubs</span>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant"><span class="font-label text-label-md text-accent tabular-nums">18,500 CR</span><span class="font-label text-label-sm uppercase">INSTALL</span></div>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 4: RACE PLATFORM -->
+    <main id="view-track" class="route-view flex flex-col gap-gutter-lg flex-1" hidden>
+      <section class="bg-dark-surface border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-md">
+          <div>
+            <span class="font-label text-label-sm text-accent uppercase">RACE PLATFORM // STAGING</span>
+            <h1 id="track-mode-title" class="font-display text-headline-lg text-dark-on-surface uppercase">Clubsport Finals</h1>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" data-route="garage" class="px-gutter-lg py-gutter-sm bg-dark-surface-container border border-dark-outline rounded-full font-label text-label-sm uppercase hover:border-accent">Garage</button>
+            <button type="button" data-route="upgrade" class="px-gutter-lg py-gutter-sm bg-dark-surface-container border border-dark-outline rounded-full font-label text-label-sm uppercase hover:border-accent">Upgrade Hub</button>
+            <button type="button" id="btn-run-heat" class="px-gutter-xl py-gutter-sm bg-accent text-on-accent rounded-full font-label text-label-sm uppercase font-medium hover:bg-dark-primary">Launch Heat</button>
+          </div>
+        </div>
+        <p id="track-log" class="font-label text-label-sm text-dark-on-surface-variant uppercase">Ready on grid.</p>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-dark-outline-variant pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md text-dark-on-surface-variant">
+      <span class="font-label text-label-sm uppercase tabular-nums">APEX LEGENDS // SEASON 04 LIVE</span>
+      <span class="font-label text-label-sm uppercase tabular-nums">SERVER: US-WEST // 18 MS</span>
+    </footer>
+  </div>
+
+  <script>
+    const IMG_VALKYRIE = 'https://lh3.googleusercontent.com/aida/ALJJyrAXPNFTeb6JyDJJFDHzIN68vnhwpfodg9xgljnso_RBdQ1ChP2bLjDaAfbFXBrSREI9dtIiEwtsj06RsR2PDfKDB2ap0Rgnu-cQPuq6USF6tR6QDNAXNJKqx3cQvPdnAPbY5qjYGXHe9ZIj_zvNpvdXx9n86WI7JGXtf91PxNklQ7HyNtvkxKPj_U-lVmgPg8RzF6B1S-fGGSCRQxzFGG-qd6c63DLFBbjQlerVvu9XzqVS84xJJYsMBkLZ2T0';
+    const IMG_NEON = 'https://lh3.googleusercontent.com/aida/ALJJyrCZHH6p9HcMuoFWmvZtKEDFpgE6c2ICE7F245kBTOPmYDsmR2o193HZIyTWbLw9HOJS7WdwTTDPZN0FLfDpUwyWWGWOnP04da4LNoM7ImMfzQuzpTcwUsfYsU7JNVhOSr16PfNq6BDm9VULAfwOXk8cvgA242mMX2ojlfj_gjXh1ccGELphRBixusciLRQyn_5QKcl-qmXqfeOo8RLkkJuTRWWdpKOwshYgugbhByEyxWOLiJdNigCgRTA';
+
+    const BRANDS = ['ALL', 'Lamborghini', 'Aston Martin', 'Mitsubishi', 'Ferrari', 'Porsche', 'McLaren', 'Nissan', 'Bugatti', 'Koenigsegg', 'Pagani', 'BMW', 'Toyota', 'Subaru', 'Mercedes-AMG'];
+    const MODELS = ['Revuelto', 'Valkyrie GT3', 'Lancer Evo X', 'SF90 XX', '911 GT3 RS', '750S Spider', 'GT-R Nismo', 'Bolide', 'Jesko', 'Utopia', 'M4 CSL', 'GR Supra', 'WRX STI', 'AMG GT Black'];
+
+    const catalog = Array.from({ length: 500 }, (_, i) => {
+      if (i === 0) return { id: 0, brand: 'Aston Martin', name: 'VALKYRIE GT3', classBadge: 'CLASS S', stars: '★★★★★', rank: 3640, maxRank: 4120, img: IMG_VALKYRIE, stats: { topSpeed: 88, accel: 86, handling: 91, nitro: 82 } };
+      if (i === 1) return { id: 1, brand: 'Nissan', name: 'KURODA RS-4', classBadge: 'CLASS A', stars: '★★★★☆', rank: 3480, maxRank: 3920, img: IMG_NEON, stats: { topSpeed: 85, accel: 90, handling: 87, nitro: 86 } };
+      const brand = BRANDS[1 + (i % (BRANDS.length - 1))];
+      const model = MODELS[i % MODELS.length];
+      const rank = 2400 + ((i * 37) % 1500);
+      return {
+        id: i,
+        brand,
+        name: `${model.toUpperCase()} #${i + 1}`,
+        classBadge: rank > 3400 ? 'CLASS S' : rank > 2900 ? 'CLASS A' : 'CLASS B',
+        stars: rank > 3400 ? '★★★★★' : '★★★★☆',
+        rank,
+        maxRank: rank + 420,
+        img: i % 2 === 0 ? IMG_VALKYRIE : IMG_NEON,
+        stats: {
+          topSpeed: 72 + (i % 24),
+          accel: 70 + ((i * 3) % 26),
+          handling: 74 + ((i * 5) % 22),
+          nitro: 68 + ((i * 7) % 28)
+        }
+      };
+    });
+
+    const state = {
+      route: 'home',
+      mode: 'Clubsport Finals',
+      credits: 248500,
+      tokens: 1420,
+      activeCarId: 0,
+      hubTab: 'cars',
+      brandFilter: 'ALL',
+      searchQuery: '',
+      visibleCount: 12,
+      questsOpen: false,
+      lastDelta: 'STOCK CALIBRATED',
+      quests: [
+        { id: 'q1', title: 'Neon Drift Run', rewardCredits: 18000, rewardTokens: 80, claimed: false },
+        { id: 'q2', title: 'Clean Sector 2', rewardCredits: 25000, rewardTokens: 120, claimed: false },
+        { id: 'q3', title: 'Syndicate Sprint', rewardCredits: 40000, rewardTokens: 200, claimed: false }
+      ]
+    };
+
+    function getActiveCar() {
+      return catalog.find((c) => c.id === state.activeCarId) || catalog[0];
+    }
+
+    function filteredCatalog() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return catalog.filter((c) => {
+        const brandOk = state.brandFilter === 'ALL' || c.brand === state.brandFilter;
+        const textOk = !q || c.name.toLowerCase().includes(q) || c.brand.toLowerCase().includes(q);
+        return brandOk && textOk;
+      });
+    }
+
+    function render() {
+      document.querySelectorAll('.route-view').forEach((el) => {
+        el.hidden = el.id !== `view-${state.route}`;
+      });
+
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        const active = btn.dataset.route === state.route;
+        btn.className = active
+          ? 'nav-link px-gutter-lg py-gutter-sm bg-accent text-on-accent rounded-full font-label text-label-md uppercase transition-colors duration-state-change'
+          : 'nav-link px-gutter-lg py-gutter-sm bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant rounded-full font-label text-label-md uppercase transition-colors duration-state-change hover:border-dark-outline';
+      });
+
+      const car = getActiveCar();
+      document.getElementById('credits-display').textContent = state.credits.toLocaleString();
+      document.getElementById('tokens-display').textContent = state.tokens.toLocaleString();
+      document.getElementById('home-active-car').textContent = `${car.name} • ${car.rank.toLocaleString()}`;
+
+      // Garage
+      document.getElementById('garage-car-img').src = car.img;
+      document.getElementById('car-class-badge').textContent = car.classBadge;
+      document.getElementById('car-stars').textContent = car.stars;
+      document.getElementById('garage-car-name').textContent = car.name;
+      document.getElementById('garage-car-rank').textContent = `${car.rank.toLocaleString()} / ${car.maxRank.toLocaleString()}`;
+      document.querySelectorAll('.car-pick-btn').forEach((btn) => {
+        const active = Number(btn.dataset.car) === state.activeCarId;
+        btn.className = active
+          ? 'car-pick-btn bg-accent text-on-accent px-gutter-md py-gutter-xs font-label text-label-sm uppercase border border-accent'
+          : 'car-pick-btn bg-dark-background/90 text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm uppercase border border-dark-outline hover:border-dark-on-surface';
+      });
+      document.getElementById('garage-stats').innerHTML = [
+        ['TOP SPEED', car.stats.topSpeed],
+        ['ACCELERATION', car.stats.accel],
+        ['HANDLING', car.stats.handling],
+        ['NITRO', car.stats.nitro]
+      ].map(([label, val]) => `
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex justify-between"><span class="font-label text-label-sm text-dark-on-surface-variant uppercase">${label}</span><span class="font-label text-label-sm text-dark-on-surface tabular-nums">${val}/100</span></div>
+          <div class="w-full h-2 bg-dark-surface-container-highest"><div class="h-full bg-accent" style="width:${Math.min(val,100)}%"></div></div>
+        </div>
+      `).join('');
+
+      const questsPanel = document.getElementById('garage-quests-panel');
+      questsPanel.hidden = !state.questsOpen;
+      document.getElementById('quests-list').innerHTML = state.quests.map((q) => `
+        <div class="bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div>
+            <div class="font-title text-title-md">${q.title}</div>
+            <div class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">+${q.rewardCredits.toLocaleString()} CR • +${q.rewardTokens} TOK</div>
+          </div>
+          <button type="button" data-quest="${q.id}" ${q.claimed ? 'disabled' : ''} class="claim-quest-btn px-gutter-md py-gutter-xs font-label text-label-sm uppercase ${q.claimed ? 'bg-dark-surface-container-highest text-dark-on-surface-variant' : 'bg-success text-on-success'}">${q.claimed ? 'Claimed' : 'Claim'}</button>
+        </div>
+      `).join('');
+
+      // Upgrade Hub
+      document.getElementById('hub-car-img').src = car.img;
+      document.getElementById('hub-car-class').textContent = car.classBadge;
+      document.getElementById('hub-car-stars').textContent = car.stars;
+      document.getElementById('hub-car-rank').textContent = `PI ${car.rank.toLocaleString()} / ${car.maxRank.toLocaleString()}`;
+      document.getElementById('hub-car-brand').textContent = car.brand.toUpperCase();
+      document.getElementById('hub-car-name').textContent = car.name;
+      document.getElementById('hub-delta-status').textContent = state.lastDelta;
+
+      document.getElementById('hub-telemetry-bars').innerHTML = [
+        ['Top Speed', `${(car.stats.topSpeed * 3.9).toFixed(1)} KM/H`, car.stats.topSpeed, 'bg-accent'],
+        ['Acceleration', car.stats.accel.toFixed(1), car.stats.accel, 'bg-accent'],
+        ['Handling', car.stats.handling.toFixed(1), car.stats.handling, 'bg-success'],
+        ['Nitro', car.stats.nitro.toFixed(1), car.stats.nitro, 'bg-dark-tertiary']
+      ].map(([label, text, pct, barClass]) => `
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex justify-between"><span class="font-label text-label-sm uppercase">${label}</span><span class="font-label text-label-sm text-accent tabular-nums">${text}</span></div>
+          <div class="w-full h-2 bg-dark-surface-container-highest"><div class="h-full ${barClass}" style="width:${Math.min(pct,100)}%"></div></div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.hub-tab-btn').forEach((btn) => {
+        const active = btn.dataset.hubTab === state.hubTab;
+        btn.className = active
+          ? 'hub-tab-btn inline-flex items-center gap-gutter-xs bg-accent text-on-accent px-gutter-lg py-gutter-sm font-label uppercase border border-accent'
+          : 'hub-tab-btn inline-flex items-center gap-gutter-xs bg-dark-surface-container text-dark-on-surface px-gutter-lg py-gutter-sm font-label uppercase border border-dark-outline-variant hover:border-dark-outline';
+      });
+
+      document.getElementById('hub-view-cars').hidden = state.hubTab !== 'cars';
+      document.getElementById('hub-view-interior').hidden = state.hubTab !== 'interior';
+      document.getElementById('hub-view-exterior').hidden = state.hubTab !== 'exterior';
+      document.getElementById('hub-tab-subtitle').textContent =
+        state.hubTab === 'cars' ? '500 CARS IN CATALOG' : state.hubTab === 'interior' ? 'COCKPIT & WEIGHT' : 'AERO & ROLLING GEAR';
+
+      document.getElementById('hub-brand-bar').innerHTML = BRANDS.map((brand) => {
+        const active = state.brandFilter === brand;
+        return `<button type="button" data-brand="${brand}" class="hub-brand-btn px-gutter-md py-gutter-xs font-label text-label-sm uppercase border ${active ? 'bg-accent text-on-accent border-accent' : 'bg-dark-surface-container text-dark-on-surface border-dark-outline-variant hover:border-dark-outline'}">${brand === 'ALL' ? 'All (500)' : brand}</button>`;
+      }).join('');
+
+      const matches = filteredCatalog();
+      const shown = matches.slice(0, state.visibleCount);
+      document.getElementById('hub-cars-grid').innerHTML = shown.map((c) => {
+        const isActive = c.id === state.activeCarId;
+        return `
+          <button type="button" data-select-car="${c.id}" class="p-gutter-md text-left border flex flex-col gap-gutter-xs ${isActive ? 'bg-dark-surface-container-high border-accent' : 'bg-dark-surface-container border-dark-outline-variant hover:border-dark-outline'}">
+            <div class="flex justify-between"><span class="font-label text-label-sm text-accent uppercase">${c.brand}</span><span class="font-label text-label-sm tabular-nums">${c.classBadge}</span></div>
+            <div class="font-title text-title-md">${c.name}</div>
+            <div class="flex justify-between font-label text-label-sm text-dark-on-surface-variant tabular-nums"><span>PI ${c.rank.toLocaleString()}</span><span>${isActive ? 'ACTIVE' : 'SELECT'}</span></div>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('hub-cars-count').textContent = `SHOWING ${shown.length} OF ${matches.length} MATCHING VEHICLES`;
+      document.getElementById('hub-load-more').disabled = shown.length >= matches.length;
+
+      document.getElementById('track-mode-title').textContent = state.mode;
+    }
+
+    document.addEventListener('click', (e) => {
+      const routeBtn = e.target.closest('[data-route]');
+      if (routeBtn) {
+        if (routeBtn.dataset.car !== undefined) state.activeCarId = Number(routeBtn.dataset.car);
+        if (routeBtn.dataset.mode) state.mode = routeBtn.dataset.mode;
+        state.route = routeBtn.dataset.route;
+        render();
+        return;
+      }
+
+      const carPick = e.target.closest('.car-pick-btn');
+      if (carPick) {
+        state.activeCarId = Number(carPick.dataset.car);
+        render();
+        return;
+      }
+
+      const hubTab = e.target.closest('.hub-tab-btn');
+      if (hubTab) {
+        state.hubTab = hubTab.dataset.hubTab;
+        render();
+        return;
+      }
+
+      const brandBtn = e.target.closest('.hub-brand-btn');
+      if (brandBtn) {
+        state.brandFilter = brandBtn.dataset.brand;
+        state.visibleCount = 12;
+        render();
+        return;
+      }
+
+      const selectCar = e.target.closest('[data-select-car]');
+      if (selectCar) {
+        state.activeCarId = Number(selectCar.dataset.selectCar);
+        state.lastDelta = 'VEHICLE LOADED';
+        render();
+        return;
+      }
+
+      if (e.target.closest('#hub-load-more')) {
+        state.visibleCount += 12;
+        render();
+        return;
+      }
+
+      const upgCard = e.target.closest('.hub-upg-card');
+      if (upgCard) {
+        const cost = Number(upgCard.dataset.cost);
+        const statKey = upgCard.dataset.stat;
+        const piGain = Number(upgCard.dataset.pi);
+        const car = getActiveCar();
+        if (state.credits < cost) {
+          state.lastDelta = 'INSUFFICIENT CR';
+          render();
+          return;
+        }
+        state.credits -= cost;
+        car.rank = Math.min(car.maxRank, car.rank + piGain);
+        car.stats[statKey] = Math.min(100, car.stats[statKey] + 3);
+        state.lastDelta = `${upgCard.dataset.part.toUpperCase()} +${piGain} PI`;
+        render();
+        return;
+      }
+
+      if (e.target.closest('#btn-upgrade-car')) {
+        const cost = 25000;
+        const car = getActiveCar();
+        const statusEl = document.getElementById('garage-status');
+        if (state.credits < cost) {
+          statusEl.textContent = 'LOW CREDITS';
+          statusEl.className = 'font-label text-label-sm text-error uppercase';
+          return;
+        }
+        state.credits -= cost;
+        car.rank = Math.min(car.maxRank, car.rank + 85);
+        car.stats.topSpeed = Math.min(100, car.stats.topSpeed + 2);
+        car.stats.accel = Math.min(100, car.stats.accel + 2);
+        statusEl.textContent = 'TUNED +85';
+        statusEl.className = 'font-label text-label-sm text-success uppercase';
+        render();
+        return;
+      }
+
+      if (e.target.closest('#btn-toggle-quests')) {
+        state.questsOpen = !state.questsOpen;
+        render();
+        return;
+      }
+
+      const questBtn = e.target.closest('.claim-quest-btn');
+      if (questBtn) {
+        const q = state.quests.find((item) => item.id === questBtn.dataset.quest);
+        if (q && !q.claimed) {
+          q.claimed = true;
+          state.credits += q.rewardCredits;
+          state.tokens += q.rewardTokens;
+          render();
+        }
+        return;
+      }
+
+      if (e.target.closest('#btn-run-heat')) {
+        const car = getActiveCar();
+        state.credits += 32000;
+        state.tokens += 60;
+        document.getElementById('track-log').textContent =
+          `Heat completed on ${state.mode} with ${car.name} (PI ${car.rank.toLocaleString()}). Payout: +32,000 CR, +60 TOK.`;
+        render();
+      }
+    });
+
+    document.getElementById('hub-car-search').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      state.visibleCount = 12;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
