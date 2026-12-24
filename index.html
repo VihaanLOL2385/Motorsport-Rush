@@ -1,0 +1,31 @@
+const initialApex = window.ApexState.loadState();
+const activeGarageCar = initialApex.cars[initialApex.activeCar] || initialApex.cars[0];
+
+currentTrackIdx = initialApex.activeTrack || 0;
+tcEnabled = Boolean(initialApex.assists?.tc ?? true);
+absEnabled = Boolean(initialApex.assists?.abs ?? true);
+car.bestLapMs = initialApex.bestLapMs ?? null;
+car.maxSpeed = 10800 + Math.round((activeGarageCar.rank - 3200) * 1.4);
+Object.assign(quests, initialApex.quests || {});
+
+// Whenever a quest completes or track/assists change:
+function syncRaceToApex() {
+  window.ApexState.updateState((s) => {
+    s.activeTrack = currentTrackIdx;
+    s.assists = { tc: tcEnabled, abs: absEnabled };
+    s.bestLapMs = car.bestLapMs;
+    s.quests = {
+      ...s.quests,
+      maxSpeedKmh: quests.maxSpeedKmh,
+      cornerCharge: quests.cornerCharge,
+      doneSpeed: quests.doneSpeed,
+      doneLap: quests.doneLap,
+      doneCorners: quests.doneCorners,
+    };
+    const payout = window.ApexState.awardQuestRewards(s);
+    if (payout > 0) {
+      document.getElementById('hud-nitro-label').textContent = `+${payout.toLocaleString()} CR EARNED`;
+    }
+    return s;
+  });
+}
